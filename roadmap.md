@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Open
+- [ ] Improve Website Design and WooCommerce commercial metadata, direct answers, visible FAQs and matching schema; keep canonical live domain and preview noindex.
 - [x] Blog cleanup: only "Technology & AI Explainers" kept (12 other posts + other categories deleted); guest section fully removed.
 - [x] Speed up all devices: late-start tracking/translation, self-hosted font, smaller first script, right-sized pictures, year-long file caching on Hostinger; lab phone score 42 → 97 on homepage (local Hostinger-style build). Live gain needs Hostinger redeploy.
 - [x] Fix WooCommerce/Shopify computer hero artwork, keep subpage hero headings on two lines on tablets and computers, show blog FAQs visibly with matching schema, and redesign city pages plus a /locations hub; checked 390–1920px.

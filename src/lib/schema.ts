@@ -1,4 +1,27 @@
+import type { FaqItem } from "@/lib/faq-content";
+import { BUSINESS_ID, WEBSITE_ID } from "@/lib/site-identity";
+
 const SITE = "https://webgramitsolution.com";
+
+/** The caller must render these same answers visibly on this page. */
+export function serviceFaqSchema(url: string, faqs: FaqItem[]) {
+  return {
+    type: "application/ld+json",
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      url,
+      inLanguage: "en-IN",
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": BUSINESS_ID },
+      mainEntity: faqs.map(([name, text]) => ({
+        "@type": "Question", name,
+        acceptedAnswer: { "@type": "Answer", text },
+      })),
+    }),
+  };
+}
 
 /** Describe visible services without generating hidden FAQ or fixed-price claims. */
 export function servicePageSchema(

@@ -8,7 +8,8 @@ import { WooCommercePage } from "@/components/woocommerce-page";
 import { SubpageTemplate } from "@/components/subpage";
 import { LatestBlogPosts } from "@/components/latest-blog-posts";
 import { getSubpage, menuSections } from "@/lib/menu-pages";
-import { servicePageSchema } from "@/lib/schema";
+import { serviceFaqSchema, servicePageSchema } from "@/lib/schema";
+import { wooCommerceFaqs, wooCommerceSeo } from "@/lib/service-seo-content";
 import { NotFoundPage } from "@/components/not-found-page";
 
 const section = menuSections.services;
@@ -40,9 +41,10 @@ export const Route = createFileRoute("/services/$slug")({
     links: [{ rel: "canonical", href: `https://webgramitsolution.com/services/${params.slug}` }],
     meta: [
       { title: (seoTitles[params.slug] ?? `${loaderData?.title ?? "Services"} | Webgram IT Solution`) },
-      { name: "description", content: loaderData?.description ?? "" },
+      { name: "description", content: params.slug === "woocommerce" ? wooCommerceSeo.description : loaderData?.description ?? "" },
       { property: "og:title", content: (seoTitles[params.slug] ?? `${loaderData?.title ?? "Services"} | Webgram IT Solution`) },
-      { property: "og:description", content: loaderData?.description ?? "" },
+      { property: "og:description", content: params.slug === "woocommerce" ? wooCommerceSeo.description : loaderData?.description ?? "" },
+      { property: "og:url", content: `https://webgramitsolution.com/services/${params.slug}` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       ...(params.slug in dedicatedBanners
@@ -52,7 +54,10 @@ export const Route = createFileRoute("/services/$slug")({
           ]
         : []),
     ],
-    scripts: servicePageSchema("services", "Services", params.slug, loaderData),
+    scripts: [
+      ...servicePageSchema("services", "Services", params.slug, loaderData),
+      ...(params.slug === "woocommerce" ? [serviceFaqSchema(wooCommerceSeo.url, wooCommerceFaqs)] : []),
+    ],
   }),
   component: ServicesPage,
   notFoundComponent: NotFoundPage,

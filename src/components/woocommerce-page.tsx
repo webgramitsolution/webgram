@@ -29,6 +29,9 @@ import { useRef, type ReactNode } from "react";
 import wooHero from "@/assets/woocommerce-hero.jpg";
 import { SiteHeader } from "@/components/site-header";
 import { TrustFacts } from "@/components/trust-facts";
+import { DirectAnswer } from "@/components/direct-answer";
+import { ServiceFaqs } from "@/components/service-faqs";
+import { wooCommerceFaqs, wooCommerceSeo } from "@/lib/service-seo-content";
 import { Button } from "@/components/ui/button";
 import { deliveredProjects, wooIntegrations } from "@/lib/site-images";
 
@@ -122,6 +125,8 @@ export function WooCommercePage() {
       </div>
     </section>
 
+    <DirectAnswer id="woocommerce-development-includes" question={wooCommerceSeo.question} answer={wooCommerceSeo.answer} />
+
     <section className="bg-card py-6 md:py-7"><div className="ecom-shell grid gap-5 md:grid-cols-[1.05fr_1.95fr] md:items-center">
       <div><Eyebrow>Why Choose Webgram</Eyebrow><h2 className="mt-2 text-[23px] font-extrabold leading-[1.05] text-navy md:text-[27px]">Your WooCommerce<br />Development Partner</h2><p className="mt-2 max-w-[470px] text-[14px] leading-[1.5] text-muted-foreground md:text-[14px]">We create high-performance WooCommerce stores tailored to your business goals, with custom designs, advanced functionality and smooth integrations to deliver a complete eCommerce solution.</p></div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{strengths.map(([Icon, title, text]) => <article key={title} className="min-h-[150px] rounded-md border border-border bg-card p-4 shadow-card"><Icon className="h-9 w-9 text-primary" /><h3 className="mt-3 text-[14px] font-extrabold leading-[1.2] text-navy">{title}</h3><p className="mt-1.5 text-[14px] leading-[1.5] text-muted-foreground">{text}</p></article>)}</div>
@@ -138,5 +143,6 @@ export function WooCommercePage() {
     <section className="bg-card py-6"><div className="ecom-shell"><Eyebrow>How We Build</Eyebrow><h2 className="mt-2 text-[23px] font-extrabold leading-none text-navy md:text-[27px]">Our Development Process</h2><div className="mt-5 grid gap-4 sm:grid-cols-2 md:grid-cols-6 md:gap-3">{process.map(([Icon, number, title, text], index) => <article key={title} className="relative grid grid-cols-[45px_1fr] gap-2">{index < process.length - 1 && <span aria-hidden="true" className="absolute left-[40px] right-[-14px] top-[20px] hidden h-px bg-primary/40 md:block"><ArrowRight className="absolute -right-1 -top-[6px] h-3 w-3 text-primary" /></span>}<span className="relative z-10 grid h-10 w-10 place-items-center rounded-full bg-primary-soft text-primary"><Icon className="h-5 w-5" /></span><div className="relative z-10"><strong className="text-[12px] text-navy">{number}</strong><h3 className="mt-0.5 text-[13px] font-extrabold text-navy">{title}</h3><p className="mt-1 text-[12px] leading-[1.35] text-muted-foreground">{text}</p></div></article>)}</div></div></section>
 
     <section className="relative overflow-hidden bg-navy py-7 text-on-dark"><img src={wooHero} alt="" width={1536} height={768} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-center opacity-25" /><div className="bg-cta-overlay absolute inset-0" /><div className="ecom-shell relative grid items-center gap-7 md:grid-cols-[.9fr_1.1fr]"><div><p className="ecom-eyebrow">Ready to Build Your Online Store?</p><h2 className="mt-2 text-[25px] font-bold leading-[1.08] md:text-[29px]">Let’s Create a Powerful<br />WooCommerce Store Together.</h2><p className="mt-2 max-w-[500px] text-[13px] leading-[1.45] text-on-dark/85">Get a free consultation and let our experts build a WooCommerce store that helps you grow your business.</p><div className="mt-4 flex flex-wrap gap-3"><Button asChild className="h-10 bg-gold px-6 text-[13px] font-bold text-navy hover:bg-gold/90"><Link to="/contact">Start Your Project <ArrowRight /></Link></Button><Button asChild variant="outline" className="h-10 border-on-dark/60 bg-transparent px-6 text-[13px] font-bold text-on-dark hover:bg-on-dark/10 hover:text-on-dark"><a href="tel:+917551120242">Talk to an Expert</a></Button></div></div><TrustFacts /></div></section>
+    <ServiceFaqs id="woocommerce-faqs" title="WooCommerce Development Questions, Answered" faqs={wooCommerceFaqs} />
   </main>;
 }

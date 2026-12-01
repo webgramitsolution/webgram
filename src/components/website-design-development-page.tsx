@@ -32,6 +32,9 @@ import productServiceWebsites from "@/assets/product-service-websites.jpg";
 import professionalWebsites from "@/assets/professional-websites.jpg";
 import { SiteHeader } from "@/components/site-header";
 import { TrustFacts } from "@/components/trust-facts";
+import { DirectAnswer } from "@/components/direct-answer";
+import { ServiceFaqs } from "@/components/service-faqs";
+import { websiteDesignFaqs, websiteDesignSeo } from "@/lib/service-seo-content";
 import { Button } from "@/components/ui/button";
 import { deliveredProjects, industryImages, technologyStack } from "@/lib/site-images";
 
@@ -137,7 +140,7 @@ function ProjectCarousel() {
   );
 }
 
-export function WebsiteDesignDevelopmentPage() {
+export function WebsiteDesignDevelopmentPage({ serviceDetails = false }: { serviceDetails?: boolean }) {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <SiteHeader />
@@ -151,7 +154,7 @@ export function WebsiteDesignDevelopmentPage() {
         <div className="ecom-shell relative flex h-full items-center py-5">
           <div className="max-w-[525px]">
             <nav className="sr-only" aria-label="Breadcrumb"><Link to="/">Home</Link> › Solutions › Website Design &amp; Development</nav>
-            <h1 className="text-[30px] font-medium leading-[1.08] sm:text-[34px] md:text-[37px] lg:text-[40px]">Professional Websites<br />That Bring <span className="text-gold">Real Results.</span></h1>
+            <h1 className="text-[30px] font-medium leading-[1.08] sm:text-[34px] md:text-[37px] lg:text-[40px]">{serviceDetails ? <>Website Design Company<br />in <span className="text-gold">Delhi NCR.</span></> : <>Professional Websites<br />That Bring <span className="text-gold">Real Results.</span></>}</h1>
             <p className="mt-3 max-w-[500px] text-[14px] leading-[1.45] text-on-dark/90 md:text-[14px]">We design and develop modern, high-performing websites for businesses, corporates and professionals. From strategy and design to development and launch, we create digital experiences that build your brand, attract customers and drive growth.</p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Button asChild className="h-10 bg-gold px-6 text-[13px] font-bold text-navy hover:bg-gold/90"><Link to="/contact">Get a Free Consultation <ArrowRight /></Link></Button>
@@ -163,6 +166,8 @@ export function WebsiteDesignDevelopmentPage() {
           </div>
         </div>
       </section>
+
+      {serviceDetails && <DirectAnswer id="website-design-includes" question={websiteDesignSeo.question} answer={websiteDesignSeo.answer} />}
 
       <section className="bg-card py-6 md:py-7">
         <div className="ecom-shell grid gap-5 md:grid-cols-[1.1fr_1.9fr] md:items-center">
@@ -200,6 +205,7 @@ export function WebsiteDesignDevelopmentPage() {
       <section className="bg-sky-soft py-6 md:py-7"><div className="ecom-shell"><div className="flex items-end justify-between gap-4"><div><Eyebrow>Our Recent Work</Eyebrow><h2 className="mt-2 text-[23px] font-extrabold leading-none text-navy md:text-[27px]">Websites We Have Delivered</h2><p className="mt-2 max-w-[540px] text-[13px] leading-[1.45] text-muted-foreground">Explore modern, responsive websites created for businesses across industries.</p></div><Button asChild variant="outline" className="hidden h-9 border-navy bg-card px-4 text-[12px] font-bold text-navy md:inline-flex"><Link to="/work/$slug" params={{ slug: "portfolio" }}>View All Projects <ArrowRight /></Link></Button></div><ProjectCarousel /></div></section>
 
       <section className="relative overflow-hidden bg-navy py-7 text-on-dark"><div className="ecom-waves absolute inset-0" aria-hidden="true" /><div className="ecom-shell relative grid items-center gap-8 md:grid-cols-[.9fr_1.1fr]"><div><p className="ecom-eyebrow">Ready to Build Your Website?</p><h2 className="mt-2 text-[26px] font-bold leading-[1.08] md:text-[30px]">Let’s Create a Website<br />That Works for You.</h2><p className="mt-2 max-w-[490px] text-[13px] leading-[1.45] text-on-dark/85 md:text-[14px]">Get a free consultation and let our experts design and develop a website that helps you grow your business.</p><div className="mt-4 flex flex-wrap gap-3"><Button asChild className="h-10 bg-gold px-6 text-[13px] font-bold text-navy hover:bg-gold/90"><Link to="/contact">Start Your Project <ArrowRight /></Link></Button><Button asChild variant="outline" className="h-10 border-on-dark/60 bg-transparent px-6 text-[13px] font-bold text-on-dark hover:bg-on-dark/10 hover:text-on-dark"><a href="tel:+917551120242">Talk to an Expert</a></Button></div></div><TrustFacts /></div></section>
+      {serviceDetails && <ServiceFaqs id="website-design-faqs" title="Website Design Questions, Answered" faqs={websiteDesignFaqs} />}
     </main>
   );
 }
