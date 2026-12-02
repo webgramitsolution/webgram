@@ -183,6 +183,13 @@
       "when": 1796224995803,
       "tag": "0025_secure_selected_role_and_lead_status_access",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796226586532,
+      "tag": "0026_limit_article_view_counting",
+      "breakpoints": true
     }
   ]
 }

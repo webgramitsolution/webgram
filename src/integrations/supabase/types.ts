@@ -458,6 +458,33 @@ export type Database = {
         }
         Relationships: []
       }
+      post_view_dedup: {
+        Row: {
+          post_id: string
+          view_day: string
+          viewer_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          post_id: string
+          view_day?: string
+          viewer_hash: string
+        }
+        Update: {
+          post_id?: string
+          view_day?: string
+          viewer_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_view_dedup_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "blog_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
