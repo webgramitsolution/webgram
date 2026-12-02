@@ -44,7 +44,7 @@
 - Search pings: admin-only server fn calls Google Indexing API and IndexNow (key file in public/); RSS at /feed.xml.
 - Share the supplied testimonial strip above the public footer; never duplicate it in pages.
 - Portfolio/website previews use bundled assets for self-hosting; PortfolioCard has a compact grid variant to preserve readable details.
-- `/ae` and `/kw` share `RegionalLanding`; leads save via `submit_regional_lead`, then the server forwards to `MAKE_WEBHOOK_URL`.
+- `/ae` and `/kw` share `RegionalLanding`; submission generates a server-only one-use lead token for delivery-status updates, avoiding a private hosting key; the server forwards to `MAKE_WEBHOOK_URL`.
 - Public structured data uses the shared site identity and linked page IDs; include only evidenced facts and visible answers, not unsupported rating, price, founder or search-action claims, to keep machine-readable business information consistent.
 - FAQ JSON-LD is generated from the same grouped answers shown on the FAQ page and shares its page identity, preventing hidden or inconsistent answers; homepage head changes belong in the index route rather than a standalone HTML file.
 - Agent readiness: start.ts serves llms.txt as Markdown/Link header on `/`; WebMCP tools stay read-only.

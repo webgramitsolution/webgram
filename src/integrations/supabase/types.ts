@@ -490,6 +490,7 @@ export type Database = {
         Row: {
           company_email: string
           created_at: string
+          delivery_token: string | null
           full_name: string
           id: string
           project_scope: string
@@ -501,6 +502,7 @@ export type Database = {
         Insert: {
           company_email: string
           created_at?: string
+          delivery_token?: string | null
           full_name: string
           id?: string
           project_scope: string
@@ -511,6 +513,7 @@ export type Database = {
         Update: {
           company_email?: string
           created_at?: string
+          delivery_token?: string | null
           full_name?: string
           id?: string
           project_scope?: string
@@ -698,10 +701,12 @@ export type Database = {
         Returns: boolean
       }
       increment_post_view: { Args: { _slug: string }; Returns: undefined }
-      mark_regional_lead_webhook: {
-        Args: { _id: string; _status: string }
-        Returns: undefined
-      }
+      mark_regional_lead_webhook:
+        | { Args: { _id: string; _status: string }; Returns: undefined }
+        | {
+            Args: { _delivery_token: string; _id: string; _status: string }
+            Returns: undefined
+          }
       my_credit_balance: { Args: Record<PropertyKey, never>; Returns: number }
       record_share_click: {
         Args: { _platform: string; _post_id: string }
@@ -774,16 +779,28 @@ export type Database = {
             }
             Returns: string
           }
-      submit_regional_lead: {
-        Args: {
-          _email: string
-          _name: string
-          _region: string
-          _scope: string
-          _whatsapp: string
-        }
-        Returns: string
-      }
+      submit_regional_lead:
+        | {
+            Args: {
+              _email: string
+              _name: string
+              _region: string
+              _scope: string
+              _whatsapp: string
+            }
+            Returns: string
+          }
+        | {
+            Args: {
+              _delivery_token: string
+              _email: string
+              _name: string
+              _region: string
+              _scope: string
+              _whatsapp: string
+            }
+            Returns: string
+          }
       validate_guest_article_content: {
         Args: { _content: string; _excerpt: string; _title: string }
         Returns: undefined

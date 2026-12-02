@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Open
+- [ ] Fix only the three selected security findings: self-only role checks and lead-bound, one-use delivery-status authorization; verify database permissions and regional enquiry flow.
 - [x] Improve Website Design and WooCommerce commercial metadata, direct answers, eight visible FAQs each and matching schema; verified FAQ expansion, Shopify navigation and canonical URLs at 393/1280px, 10 tests pass. Hostinger deployment needed for live activation; rankings and AI citations are not guaranteed.
 - [x] Blog cleanup: only "Technology & AI Explainers" kept (12 other posts + other categories deleted); guest section fully removed.
 - [x] Speed up all devices: late-start tracking/translation, self-hosted font, smaller first script, right-sized pictures, year-long file caching on Hostinger; lab phone score 42 → 97 on homepage (local Hostinger-style build). Live gain needs Hostinger redeploy.
