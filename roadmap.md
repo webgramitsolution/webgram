@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Open
+- [x] Publish three website-service guides (redesign SEO, Shopify launch, WooCommerce wholesale): 1,094–1,183 words each, five visible FAQs with matching schema, fact-checked direct answers and service links; public listing, Read more, canonical metadata, covers and navigation verified at 393/1238px without page errors, sitemap/feed include all three URLs. Four existing FAQ/schema tests pass; existing articles untouched.
 - [x] Fix only the three selected security findings: self-only role checks and lead-bound, one-use delivery-status authorization. Database regression and four tests pass; real public enquiry saved with consumed token, temporary test admin loaded Blog Posts; test data/access removed and only selected findings marked fixed. Hostinger needs latest deployment; Make forwarding unverified because webhook is not configured.
 - [x] Improve Website Design and WooCommerce commercial metadata, direct answers, eight visible FAQs each and matching schema; verified FAQ expansion, Shopify navigation and canonical URLs at 393/1280px, 10 tests pass. Hostinger deployment needed for live activation; rankings and AI citations are not guaranteed.
 - [x] Blog cleanup: only "Technology & AI Explainers" kept (12 other posts + other categories deleted); guest section fully removed.

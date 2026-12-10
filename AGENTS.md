@@ -52,3 +52,5 @@
 - Blog FAQs use `normalizeBlogFaqs` for both the visible section and FAQPage schema, so they always match.
 - Speed: GTM/Weglot load late, Manrope self-hosted, sign-in client loaded on demand, ImageKit sized via `ikResize`.
 - Service FAQ data drives both visible answers and JSON-LD; website-design enhancements are opt-in so the shared solution page keeps its separate intent.
+
+- Editorial article batches keep source content and provenance under `content/blog`; publish explicit blog-row changes rather than seeding at runtime, so launches cannot overwrite administrator edits.
