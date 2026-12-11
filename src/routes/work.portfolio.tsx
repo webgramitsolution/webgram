@@ -10,7 +10,7 @@ import { ComparisonTable, DirectAnswer } from "@/components/direct-answer";
 const URL = "https://webgramitsolution.com/work/portfolio";
 const title = "Portfolio — Websites & Ecommerce Stores We Built | Webgram IT Solution";
 const description =
-  "Explore live websites and ecommerce stores built by Webgram IT Solution for clients in India and Canada — D2C stores, B2B wholesale, healthcare, staffing and local service brands.";
+  "Explore live websites and ecommerce stores built by Webgram IT Solution for clients in India and internationally — D2C stores, B2B wholesale, healthcare, staffing and local service brands.";
 const heroImage = "https://ik.imagekit.io/2kynz1ge7/portfolio.png";
 
 export const Route = createFileRoute("/work/portfolio")({
@@ -67,7 +67,7 @@ function PortfolioPage() {
         <div className="header-shell relative z-10 flex h-full flex-col justify-center py-6"><div className="max-w-[50%] max-md:max-w-full">
           <h1 className="page-title max-w-[720px] leading-[1.08]">Websites Designed for Growth<br /><span className="text-gold">Built to Perform.</span></h1>
           <p className="page-lead mt-2 max-w-[680px] text-on-dark/85">
-            Real, live projects for businesses in India and Canada — ecommerce stores, B2B wholesale platforms and lead-generating business websites. Each preview scrolls through the actual homepage.
+            Real, live projects for businesses in India and internationally — ecommerce stores, B2B wholesale platforms and lead-generating business websites. Each preview scrolls through the actual homepage.
           </p></div>
         </div>
       </section>
@@ -79,7 +79,7 @@ function PortfolioPage() {
       <DirectAnswer
         id="what-websites-does-webgram-build"
         question="What kind of websites does Webgram IT Solution build?"
-        answer="Webgram IT Solution builds ecommerce stores, B2B wholesale platforms and lead-generating business websites for clients in India and Canada. Each project on this page is a real, live website using WordPress, WooCommerce, Shopify or React, designed for fast loading, mobile buyers, search visibility and measurable enquiries or sales."
+        answer="Webgram IT Solution builds ecommerce stores, B2B wholesale platforms and lead-generating business websites for clients in India and internationally. Each project on this page is a real, live website using WordPress, WooCommerce, Shopify or React, designed for fast loading, mobile buyers, search visibility and measurable enquiries or sales."
       />
       <ComparisonTable
         id="website-types-compared"

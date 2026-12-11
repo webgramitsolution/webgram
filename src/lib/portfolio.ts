@@ -7,6 +7,7 @@ import party from "@/assets/mypartysuppliers.jpg";
 import chaatewala from "@/assets/chaatewala.jpg";
 import mukesh from "@/assets/mukeshmurtikar.jpg";
 import adlite from "@/assets/adliteelectricals.jpg";
+import desivae from "@/assets/desivae.jpg";
 
 
 export type PortfolioItem = {
@@ -119,5 +120,16 @@ export const portfolio: PortfolioItem[] = [
     summary:
       "A focused industrial website for an electrical engineering company established in 2008, showcasing LT and HT VCB panels, breakers, transformers, EV chargers, renewable-energy EPC and consulting capabilities.",
     delivered: ["Industrial product catalogue", "Energy solution positioning", "Enquiry-focused journeys", "Responsive company profile"],
+  },
+  {
+    name: "Desivae",
+    url: "https://desivae.com/",
+    domain: "desivae.com",
+    category: "International Ecommerce Store",
+    location: "International client",
+    image: desivae,
+    summary:
+      "An international ecommerce storefront for Indian food, fashion, beauty, home décor and pooja essentials, with category-led shopping, product discovery and country/currency selection for overseas shoppers.",
+    delivered: ["Multi-category storefront", "Country & currency selection", "Product search & wishlist", "Cart & customer support"],
   },
 ];
