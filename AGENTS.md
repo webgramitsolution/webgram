@@ -54,3 +54,4 @@
 - Service FAQ data drives both visible answers and JSON-LD; website-design enhancements are opt-in so the shared solution page keeps its separate intent.
 
 - Editorial article batches keep source content and provenance under `content/blog`; publish explicit blog-row changes rather than seeding at runtime, so launches cannot overwrite administrator edits.
+- Outbound admin actions are bounded on the server: search pings send only own-host https URLs to every engine, and enquiry replies are claimed against the shared cap in `enquiry-reply-rules.ts` before mail is sent; public form limits answer the same whether or not the request was kept, so they reveal nothing about other people.

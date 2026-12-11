@@ -21,9 +21,18 @@ it("denies unbound lead updates and accepts a one-use token for its own enquiry"
   const otherLead = await rpc("submit_regional_lead", { ...args, _region: "kw", _delivery_token: otherToken });
   assert.equal(otherLead.status, 200);
   assert.equal((await rpc("mark_regional_lead_webhook", { _id: id, _status: "sent" })).status, 401);
-  assert.equal((await rpc("mark_regional_lead_webhook", { _id: id, _status: "sent", _delivery_token: otherToken })).status, 401);
+  // A wrong token answers like a match but changes nothing (state is asserted in selected-security-access.test.sql).
+  assert.equal((await rpc("mark_regional_lead_webhook", { _id: id, _status: "failed", _delivery_token: crypto.randomUUID() })).status, 204);
   assert.equal((await rpc("mark_regional_lead_webhook", { _id: id, _status: "sent", _delivery_token: null })).status, 401);
   assert.equal((await rpc("mark_regional_lead_webhook", { _id: id, _status: "invalid", _delivery_token: token })).status, 401);
   assert.equal((await rpc("mark_regional_lead_webhook", { _id: id, _status: "sent", _delivery_token: token })).status, 204);
-  assert.equal((await rpc("mark_regional_lead_webhook", { _id: id, _status: "failed", _delivery_token: token })).status, 401);
+  assert.equal((await rpc("mark_regional_lead_webhook", { _id: id, _status: "failed", _delivery_token: token })).status, 204);
+  // The older action without a delivery token is no longer callable by visitors.
+  assert.equal((await rpc("submit_regional_lead", args)).status, 401);
+  // Requests over the per-email limit answer exactly like saved ones, so the limit reveals nothing.
+  for (let i = 0; i < 3; i++) {
+    const extra = await rpc("submit_regional_lead", { ...args, _delivery_token: crypto.randomUUID() });
+    assert.equal(extra.status, 200);
+    assert.match(JSON.parse(extra.body), /^[0-9a-f-]{36}$/);
+  }
 });

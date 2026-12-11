@@ -315,6 +315,7 @@ export type Database = {
           name: string
           phone: string
           replied_at: string | null
+          reply_count: number
           reply_message: string | null
           service: string
           status: string
@@ -328,6 +329,7 @@ export type Database = {
           name: string
           phone?: string
           replied_at?: string | null
+          reply_count?: number
           reply_message?: string | null
           service?: string
           status?: string
@@ -340,6 +342,7 @@ export type Database = {
           name?: string
           phone?: string
           replied_at?: string | null
+          reply_count?: number
           reply_message?: string | null
           service?: string
           status?: string

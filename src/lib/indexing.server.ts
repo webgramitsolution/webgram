@@ -57,3 +57,8 @@ export async function submitIndexNow(urls: string[]) {
 export function isOwnUrl(u: string) {
   try { const p = new URL(u); return p.protocol === "https:" && p.hostname === HOST; } catch { return false; }
 }
+
+/** Only this site's own https addresses, without repeats. */
+export function ownUrlsOnly(urls: string[]) {
+  return [...new Set(urls.filter(isOwnUrl))];
+}
